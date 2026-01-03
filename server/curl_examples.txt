@@ -1,0 +1,16 @@
+# Example curl commands (replace placeholders)
+
+# Register
+curl -X POST http://localhost:5000/api/auth/register -H "Content-Type: application/json" -d '{"name":"Alice","email":"alice@example.com","password":"password123"}'
+
+# Login
+curl -X POST http://localhost:5000/api/auth/login -H "Content-Type: application/json" -d '{"email":"alice@example.com","password":"password123"}'
+
+# Create survey (use token returned from login)
+curl -X POST http://localhost:5000/api/surveys -H "Content-Type: application/json" -H "Authorization: Bearer <TOKEN>" -d '{"title":"My survey","description":"desc","questions":[{"text":"Favorite color?","type":"multiple","options":["Red","Blue","Green"]}]}'
+
+# Submit response
+curl -X POST http://localhost:5000/api/surveys/<SURVEY_ID>/responses -H "Content-Type: application/json" -d '{"answers":[{"questionId":"<QUESTION_ID>","value":"Blue"}]}'
+
+# Get results
+curl -X GET http://localhost:5000/api/surveys/<SURVEY_ID>/results -H "Authorization: Bearer <TOKEN>"
